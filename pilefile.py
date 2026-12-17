@@ -61,4 +61,3 @@ class File:
                     self.sortie.empiler(self.entree.depiler())
             return self.sortie.depiler()
         
-File().sommet()
