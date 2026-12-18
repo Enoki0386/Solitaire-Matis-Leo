@@ -4,7 +4,7 @@ from PIL import Image,ImageTk
 
 
 class Interface:
-    def __init__(self, fs=True):#Choisi si cest full screen ou pas (plus facile pour test en nn fs)
+    def __init__(self, fs=False):#Choisi si cest full screen ou pas (plus facile pour test en nn fs)
         self.couleurs_cartes = {1:'S',2:'B',3:'D',4:'O'}
         self.vals_cartes = {1:'ACE',11:'J',12:'Q',13:'K'}
         self.images = {}
@@ -62,7 +62,6 @@ class Interface:
             self.images[nom] = ImageTk.PhotoImage(img)
         return self.images[nom]
         
-        
     def calcul_dimentsions(self):
         l = self.canvas.winfo_width() #prends la taille du canva comme ca c'est bien centrer et ca marche sur un peu tout les ecrant ou ya le canvas
         h = self.canvas.winfo_height() #au dessus ca prends la longueur ici la hauteur
@@ -104,6 +103,12 @@ class Interface:
         else:
             nom = 'Arriere.png'
         self.canvas.create_image(x,y,image=self.charger_image(nom),anchor='nw',tags='carte')
+    
+    def dessiner_colonnes(self, cartes, num_colonne):
+        x = self.espace_colonnes(num_colonne)
+        for i in range(len(cartes)):
+            y = self.pading_bas + i*self.decalage
+            self.dessiner_carte(cartes[i],x,y)
         
     def retour_arriere(self):
         pass
