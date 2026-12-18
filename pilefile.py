@@ -62,4 +62,4 @@ class File:
             return self.sortie.depiler()
         
     def taille(self):
-        return len(self.entree)+len(self.sortie)
+        return self.entree.taille() + self.sortie.taille()

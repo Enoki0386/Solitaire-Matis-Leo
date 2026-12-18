@@ -89,9 +89,9 @@ class Colonne:
         # on prend ncartes de cartes du partie visible
         tmp = [self.visible.defiler() for i in range(self.visible.taille()-ncartes)] # stock les cartes visibles pas concernés
         res = File()
-        for i in range(self.visible.taille()-ncartes):
+        for _ in range(self.visible.taille()-ncartes):
             res.enfiler(self.visible.defiler()) # stock les ncartes-ièmes dernières cartes dans le file res
-        for i in range(self.visible.taille()-ncartes):
+        for _ in range(self.visible.taille()-ncartes):
             self.visible.enfiler(tmp.pop(0))
         return res
 
@@ -108,7 +108,7 @@ class Visible:
     
     def prendre_carte(self) -> Carte:
         # identique à celui du colonne mais pour juste une carte
-        tmp = [self.file.defiler() for i in range(self.file.taille()-1)] 
+        tmp = [self.file.defiler() for _ in range(self.file.taille()-1)] 
         res = self.file.defiler()
         for i in range(self.file.taille()-1):
             self.file.enfiler(tmp.pop(0))
