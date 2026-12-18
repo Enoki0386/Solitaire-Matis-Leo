@@ -55,7 +55,7 @@ class Colonne:
         temp.set_sens(True) #on retourne la carte donc on modifie son sens avec le accesseur 
         self.visible.enfiler(temp) #puis comme on a changer son sens il est dans la file des visible!
 
-    def derniere_visible(self):
+    def derniere_visible(self) -> Carte:
         temp = File()
         derniere = None
         while not self.visible.est_vide():

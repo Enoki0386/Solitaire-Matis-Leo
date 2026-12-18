@@ -1,6 +1,3 @@
-from erreurs import PileVideError, FileVideError
-from pilefile import Pile, File
-from carte import Carte , Paquet,Colonne , Visible
 from plateau import Plateau
 
 def defaire(self:Plateau):
