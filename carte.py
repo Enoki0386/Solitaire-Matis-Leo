@@ -54,6 +54,17 @@ class Colonne:
         temp:Carte = self.cachee.depiler() #Avec une variable temporaire on va depiler la carte (:Carte) et on va la stocker car cest un pop
         temp.set_sens(True) #on retourne la carte donc on modifie son sens avec le accesseur 
         self.visible.enfiler(temp) #puis comme on a changer son sens il est dans la file des visible!
+    
+    def derniere_visible(self):
+        temp = File()
+        derniere = None
+        while not self.visible.est_vide():
+            derniere = self.visible.defiler()
+            temp.enfiler(derniere)
+        while not temp.est_vide():
+            self.visible.enfiler(temp.defiler())
+        return derniere
+            
 
 class Visible:
     # classe pour fondation&talon
