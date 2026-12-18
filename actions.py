@@ -25,7 +25,9 @@ class Plateau:
         self.sauvegarder_action()
 
     def talon_a_pioche(self):
-        self.pioche.pile.empiler(self.talon.placer_sur_pioche())
+        if self.pioche.est_vide():
+            for i in range(self.talon.file.taille()):
+                self.pioche.pile.empiler(self.talon.placer_sur_pioche())
 
     def talon_a_colonne(self,ncolonne):
         self.colonnes[ncolonne].visible.enfiler(self.talon.tirer())
