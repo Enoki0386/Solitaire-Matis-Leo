@@ -29,11 +29,11 @@ class Paquet:
                 self.pile.empiler(Carte(col,val))
     
     def melanger_paquet(self):
-        temp = [] #Liste temporaire pour dump tout le contenu du paquet qui est ranger pour le mettre dans le shuffle
+        temp = [] #Liste temporaire pour dump tout le contenu du paquet pour le mettre dans le shuffle
         while not self.pile.est_vide(): #comme pour les files on va vider donc on regarde tant que cest pas vide on fait
             temp.append(self.pile.depiler()) #on remplis la liste temp de la pile (paquet ranger)
         random.shuffle(temp) #on va shuffle donc mettre aleatoirement les cartes
-        for _ in range(len(temp)):
+        for i in range(len(temp)):
                 self.pile.empiler(temp.pop()) #et la on va remettre les carte cette fois dans le desordre de nouveaux dans le paquet
     
     def tirer(self)-> Carte:
@@ -105,3 +105,8 @@ class Visible:
         tmp:Carte = self.file.defiler()
         tmp.set_sens(False)
         return tmp
+
+    def retourner_carte(self):
+        tmp = self.prendre_carte()
+        sens = tmp.get_sens()
+        tmp.set_sens(not(sens))
