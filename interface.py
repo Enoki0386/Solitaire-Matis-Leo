@@ -6,6 +6,24 @@ class Interface:
         self.root = Tk()
         self.root.title("Solitaire Matis Leo")
         
+        self.entete = Frame(self.root, bg='Black',height=40)
+        self.entete.pack(side=TOP,fill=X)
+        self.entete.pack_propagate(False)
+
+        self.retour = Button(
+            self.entete,
+            text='Annuler',
+            command=self.retour_arriere
+        )
+        self.retour.pack(side=RIGHT,padx=10,pady=5)
+        
+        self.nouveau_jeu = Button(
+            self.entete,
+            text='Nouveau',
+            command=self.nouveau
+        )
+        self.nouveau_jeu.pack(side=RIGHT,padx=10,pady=5)
+        
         if not fs:
             tx = 0.7
             ty = 0.9
@@ -56,6 +74,12 @@ class Interface:
             width=3,
             tags="emplacement"
         )
+        
+    def retour_arriere(self):
+        pass
+    
+    def nouveau(self):
+        pass
 
     def lancer(self):
         self.root.after(100,self.dessiner_emplacement)#after sert a attendre pour que tout charge et il n'y a pas de () car sinon ca lancerais la methode trop vite

@@ -7,5 +7,5 @@ class FileVideError(Exception):
 class MouvementInvalideError(Exception):
     pass
 
-class CarteCacheError(Exception):
+class CarteCacheeError(Exception):
     pass
