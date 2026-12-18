@@ -54,3 +54,22 @@ class Colonne:
         temp:Carte = self.cachee.depiler() #Avec une variable temporaire on va depiler la carte (:Carte) et on va la stocker car cest un pop
         temp.set_sens(True) #on retourne la carte donc on modifie son sens avec le accesseur 
         self.visible.enfiler(temp) #puis comme on a changer son sens il est dans la file des visible!
+
+class Visible:
+    # classe pour fondation&talon
+    def __init__(self):
+        self.file = File()
+
+    def tirer(self)-> Carte:
+        return self.file.defiler()
+    
+    def est_vide(self)-> bool:
+        return self.file.est_vide() 
+
+    def placer_carte(self,carte):
+        tmp = File() # création d'un variable temporaire
+        while not self.est_vide():
+            tmp.enfiler(self.file.defiler())
+        self.file.enfiler(carte) #on place la carte au tête du talon/fondation, celui qu'on va pouvoir interagir avec
+        while not tmp.est_vide():
+            self.file.enfiler(tmp.defiler()) #on enfile le file après cette carte
