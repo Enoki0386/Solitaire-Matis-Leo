@@ -3,3 +3,9 @@ class PileVideError(Exception):
 
 class FileVideError(Exception):
     pass    
+
+class MouvementInvalideError(Exception):
+    pass
+
+class CarteCacheError(Exception):
+    pass

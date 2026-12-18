@@ -24,8 +24,41 @@ class Interface:
         
         self.canvas = Canvas(self.root, bg='#004225', highlightthickness=0)
         self.canvas.pack(fill=BOTH, expand=True)
-            
+        self.canvas.bind("<Configure>", self.dessiner_emplacement)
+        
+    def calcul_dimentsions(self):
+        l = self.canvas.winfo_width() #prends la taille du canva comme ca c'est bien centrer et ca marche sur un peu tout les ecrant ou ya le canvas
+        h = self.canvas.winfo_height() #au dessus ca prends la longueur ici la hauteur
+        self.carte_l = min(l//9, h//8)
+        self.carte_h = int(self.carte_l * 1.4) #taille officiel pour les carte de poker car cest un rectangle 6.35x8.89cm
+        self.espace = (l-7*self.carte_l)//8
+        self.pading_haut = 30
+        self.pading_bas = self.pading_haut + self.carte_h + 30
+        self.decalage = self.carte_h//6
+        
+    def espace_colonnes(self, num_colonne): # ultra important car sert a bien dispatcher les casses pour que ca forme pas un gros tas il faut 2 fois l'espace + la largeure de la carte et i cest la ranger
+        return self.espace + num_colonne *(self.carte_l + self.espace)
+                
+    def dessiner_emplacement(self,event=None):
+        self.canvas.delete("emplacement")
+        self.calcul_dimentsions()
+        for i in [0,1,3,4,5,6]:
+            self.dessiner_contour(self.espace_colonnes(i),self.pading_haut)
+        for i in range(7):
+            self.dessiner_contour(self.espace_colonnes(i),self.pading_bas)
+               
+    def dessiner_contour(self,x,y):
+        self.canvas.create_rectangle(
+            x, y,
+            x + self.carte_l,
+            y + self.carte_h,
+            outline='#DEA193',
+            width=3,
+            tags="emplacement"
+        )
+
     def lancer(self):
+        self.root.after(100,self.dessiner_emplacement)#after sert a attendre pour que tout charge et il n'y a pas de () car sinon ca lancerais la methode trop vite
         self.root.mainloop()
 
 Interface().lancer()
