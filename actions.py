@@ -15,25 +15,29 @@ class Plateau:
         self.fondations = [Visible() for i in range(4)] 
         self.actions = Pile()
 
-    def sauvegarder_action(self):
-        #on empile les variables du plateau, c'est à dire l'état du jeu
+    def sauvegarder_action(self ,encoded):
+        #on empile un action avec son code de type "X-X_(cartes"
         pass
 
-    def tirer_du_paquet(self):
+    def tirer_du_pioche(self):
         self.talon.visible.enfiler(self.pioche.tirer())
         self.talon.retourner_carte()
         self.sauvegarder_action()
+
+    def talon_a_pioche(self):
+        self.pioche.pile.empiler(self.talon.placer_sur_pioche())
 
     def talon_a_colonne(self,ncolonne):
         self.colonnes[ncolonne].visible.enfiler(self.talon.tirer())
 
     def colonne_a_colonne(self,nc1 , nc2,ncplaces):
         #on enfile ncplaces cartes du file visible du colonne nc1 à nc2
+        tmp = self.colonnes[nc1].prendre_carte(ncplaces)
         for i in range(ncplaces):
-            self.colonnes[nc2].visible.enfiler(self.colonnes[nc1].visible.defiler())
+            self.colonnes[nc2].placer_carte(tmp.defiler())
 
     def fondation_a_colonne(self,nfondation,ncolonne):
-        self.colonnes[ncolonne].visible.enfiler(self.fondations[nfondation].tirer())
+        self.colonnes[ncolonne].placer_carte(self.fondations[nfondation].tirer())
 
     def colonne_a_fondation(self,ncolonne,nfondation):
-        self.fondations[nfondation].placer_carte(self.colonnes[ncolonne].visible.defiler())
+        self.fondations[nfondation].placer_carte(self.colonnes[ncolonne].prendre_carte(1).defiler())

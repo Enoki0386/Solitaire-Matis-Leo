@@ -54,7 +54,7 @@ class Colonne:
         temp:Carte = self.cachee.depiler() #Avec une variable temporaire on va depiler la carte (:Carte) et on va la stocker car cest un pop
         temp.set_sens(True) #on retourne la carte donc on modifie son sens avec le accesseur 
         self.visible.enfiler(temp) #puis comme on a changer son sens il est dans la file des visible!
-    
+
     def derniere_visible(self):
         temp = File()
         derniere = None
@@ -64,7 +64,19 @@ class Colonne:
         while not temp.est_vide():
             self.visible.enfiler(temp.defiler())
         return derniere
-            
+
+    def placer_carte(self,carte:Carte):
+        self.visible.enfiler(carte)
+
+    def prendre_carte(self,ncartes:int = 1) -> File:
+        # on prend ncartes de cartes du partie visible
+        tmp = [self.visible.defiler() for i in range(self.visible.taille()-ncartes)] # stock les cartes visibles pas concernés
+        res = File()
+        for i in range(self.visible.taille()-ncartes):
+            res.enfiler(self.visible.defiler()) # stock les ncartes-ièmes dernières cartes dans le file res
+        for i in range(self.visible.taille()-ncartes):
+            self.visible.enfiler(tmp.pop(0))
+        return res
 
 class Visible:
     # classe pour fondation&talon
@@ -77,10 +89,19 @@ class Visible:
     def est_vide(self)-> bool:
         return self.file.est_vide() 
 
-    def placer_carte(self,carte):
-        tmp = File() # création d'un variable temporaire
-        while not self.est_vide():
-            tmp.enfiler(self.file.defiler())
-        self.file.enfiler(carte) #on place la carte au tête du talon/fondation, celui qu'on va pouvoir interagir avec
-        while not tmp.est_vide():
-            self.file.enfiler(tmp.defiler()) #on enfile le file après cette carte
+    def placer_carte(self,carte:Carte):
+        self.file.enfiler(carte)
+
+    def prendre_carte(self) -> Carte:
+        # identique à celui du colonne mais pour juste une carte
+        tmp = [self.file.defiler() for i in range(self.file.taille()-1)] 
+        res = self.file.defiler()
+        for i in range(self.file.taille()-1):
+            self.file.enfiler(tmp.pop(0))
+        return res
+
+    def placer_sur_pioche(self) -> Carte:
+        # ce methode est pour le talon
+        tmp:Carte = self.file.defiler()
+        tmp.set_sens(False)
+        return tmp

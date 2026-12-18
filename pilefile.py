@@ -61,3 +61,5 @@ class File:
                     self.sortie.empiler(self.entree.depiler())
             return self.sortie.depiler()
         
+    def taille(self):
+        return len(self.entree)+len(self.sortie)
