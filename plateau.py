@@ -1,7 +1,6 @@
 from erreurs import PileVideError, FileVideError , MouvementInvalideError
 from pilefile import Pile, File
 from carte import Carte , Paquet,Colonne , Visible
-from actions import defaire
 
 class Plateau:
     
@@ -14,8 +13,8 @@ class Plateau:
         self.distribution_initiale()
 
     def distribution_initiale(self):
-        for c , i in self.colonnes , range(1,8):
-            for x in range(i):
+        for c , i in self.colonnes , [j for j in range(1,7)]:
+            for _ in range(i):
                 c.ajouter_carte_cachee(self.pioche.tirer())
             c.retourner_carte()
 
@@ -23,60 +22,49 @@ class Plateau:
         # sauvegarde une action selon son type, avec ses paramètres s'il y en a
         self.actions.empiler((type_action, params))
 
-    def annul_action(self):
-        self.defaire()
-
     def tirer_du_pioche(self):
         if not self.pioche.est_vide():
-            self.talon.placer_carte(self.pioche.tirer())
-            self.talon.retourner_carte()
+            # code
             self.sauvegarder_action("tirer_du_pioche")
         else:
             self.talon_a_pioche()
 
     def talon_a_pioche(self):
-        if self.pioche.est_vide():
-            self.sauvegarder_action("talon_a_pioche")
-            for i in range(self.talon.file.taille()):
-                self.pioche.pile.empiler(self.talon.placer_sur_pioche())
+        self.sauvegarder_action("talon_a_pioche")
+        #code
 
     def talon_a_colonne(self,ncolonne):
-        tmp = self.talon.tirer()
-        if tmp.noir != self.colonnes[ncolonne].derniere_visible().noir and tmp.valeur == self.colonnes[ncolonne].derniere_visible().valeur-1:
+        if self == 'condition':
             self.sauvegarder_action("talon_a_colonne", ncolonne=ncolonne)
-            self.colonnes[ncolonne].visible.enfiler(tmp)
+            #code
         else:
-            self.talon.placer_carte(tmp)
+            #code
             raise MouvementInvalideError
 
     def colonne_a_colonne(self,nc1 , nc2,ncplaces):
         #on enfile ncplaces cartes du file visible du colonne nc1 à nc2
-        tmp = self.colonnes[nc1].prendre_carte(ncplaces)
-        if tmp.sommet().noir != self.colonnes[nc2].derniere_visible().noir and tmp.sommet().valeur == self.colonnes[nc2].derniere_visible().valeur-1:
+        if self == 'condition':
             self.sauvegarder_action("colonne_a_colonne", nc1=nc1, nc2=nc2, n=ncplaces)
-            for i in range(ncplaces):
-                self.colonnes[nc2].placer_carte(tmp.defiler())
+            #code
         else:
-            for i in range(ncplaces):
-                self.colonnes[nc1].placer_carte(tmp.defiler())
+            #code
             raise MouvementInvalideError
         
 
     def fondation_a_colonne(self,nfondation,ncolonne):
-        tmp = self.fondations[nfondation].tirer()
-        if tmp.noir !=  self.colonnes[ncolonne].derniere_visible().noir and tmp.valeur !=  self.colonnes[ncolonne].derniere_visible().valeur -1:
+        #on enfile la derniere carte du file du nfondation-ième fondation au n-ième colonne
+        if self == 'condition':
             self.sauvegarder_action("fondation_a_colonne",nfondation=nfondation, ncolonne=ncolonne)
-            self.colonnes[ncolonne].placer_carte(tmp)
+            #code
         else:
-            self.fondations[nfondation].placer_carte(tmp)
+            #code
             raise MouvementInvalideError
 
 
     def colonne_a_fondation(self,ncolonne,nfondation):
-        tmp:Carte = self.colonnes[ncolonne].prendre_carte(1).defiler()
-        if self.fondations[nfondation].file.sommet().couleur == tmp.couleur and self.fondations[nfondation].file.sommet().valeur == tmp.valeur-1:
+        if self == 'condition':
             self.sauvegarder_action("colonne_a_fondation",ncolonne=ncolonne, nfondation=nfondation)
-            self.fondations[nfondation].placer_carte(tmp)
+            #code
         else:
-            self.colonnes[ncolonne].placer_carte(tmp)
+            #code
             raise MouvementInvalideError

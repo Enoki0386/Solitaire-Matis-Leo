@@ -52,32 +52,34 @@ class Colonne:
         self.cachee.empiler(carte) #on a en entree un carte qu'on va ajouter et on va l'empiler (elle est cacher on a pas encore toucher a son sens)
         
     def retourner_carte(self):
+        if self.cachee.est_vide():
+            raise PileVideError()
         temp:Carte = self.cachee.depiler() #Avec une variable temporaire on va depiler la carte (:Carte) et on va la stocker car cest un pop
         temp.set_sens(True) #on retourne la carte donc on modifie son sens avec le accesseur 
         self.visible.enfiler(temp) #puis comme on a changer son sens il est dans la file des visible!
 
+    def retourner_si_besoin(self) -> bool:
+        if self.visible.est_vide() and not self.cachee.est_vide():
+            self.retourner_carte()
+            return True
+        return False
+
     def derniere_visible(self):
-        temp = File()
-        derniere = None
-        while not self.visible.est_vide():
-            derniere = self.visible.defiler()
-            temp.enfiler(derniere)
-        while not temp.est_vide():
-            self.visible.enfiler(temp.defiler())
-        return derniere
+        if self.visible.est_vide():
+            return None
+        return self.visible.sommet()
     
-    def retirer_derniere(self):
-        temp = File()
-        derniere = None
+    def retirer_derniere(self) -> Carte:
         if self.visible.est_vide():
             raise FileVideError()
-        while not self.visible.est_vide():
-            derniere = self.visible.defiler()
-            if not self.visible.est_vide():
-                temp.enfiler(derniere)
-        while not temp.est_vide():
-            self.visible.enfiler(temp.defiler())
-        return derniere
+        n = self.visible.taille()
+        tmp = File()
+        for _ in range(n - 1):
+            tmp.enfiler(self.visible.defiler())
+        res = self.visible.defiler()
+        while not tmp.est_vide():
+            self.visible.enfiler(tmp.defiler())
+        return res
     
     def est_vide(self):
         return self.visible.est_vide() and self.cachee.est_vide()
@@ -85,14 +87,18 @@ class Colonne:
     def ajouter_carte_visible(self,carte):
         self.visible.enfiler(carte)
 
-    def prendre_carte(self,ncartes:int = 1) -> File:
-        # on prend ncartes de cartes du partie visible
-        tmp = [self.visible.defiler() for i in range(self.visible.taille()-ncartes)] # stock les cartes visibles pas concernés
+    def prendre_carte(self, ncartes: int = 1) -> File:
+        if ncartes < 0 or ncartes > self.visible.taille():
+            raise ValueError("ncartes hors bornes")
+        n = self.visible.taille()
+        tmp = File()
+        for _ in range(n - ncartes):
+            tmp.enfiler(self.visible.defiler())
         res = File()
-        for _ in range(self.visible.taille()-ncartes):
-            res.enfiler(self.visible.defiler()) # stock les ncartes-ièmes dernières cartes dans le file res
-        for _ in range(self.visible.taille()-ncartes):
-            self.visible.enfiler(tmp.pop(0))
+        for _ in range(ncartes):
+            res.enfiler(self.visible.defiler())
+        while not tmp.est_vide():
+            self.visible.enfiler(tmp.defiler())
         return res
 
 class Visible:
@@ -124,6 +130,7 @@ class Visible:
         tmp = self.prendre_carte()
         sens = tmp.get_sens()
         tmp.set_sens(not(sens))
+        self.placer_carte(tmp)
         
     def placer_carte(self,carte):
         tmp = File() # création d'un variable temporaire
