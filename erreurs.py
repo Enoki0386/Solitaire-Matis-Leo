@@ -1,11 +1,15 @@
 class PileVideError(Exception):
-    pass
+    def __init__(self,message=None):
+        super.__init__(message)
 
 class FileVideError(Exception):
-    pass    
+    def __init__(self,message=None):
+        super.__init__(message)
 
 class MouvementInvalideError(Exception):
-    pass
+    def __init__(self,message=None):
+        super.__init__(message)
 
 class CarteCacheeError(Exception):
-    pass
+    def __init__(self,message=None):
+        super.__init__(message)

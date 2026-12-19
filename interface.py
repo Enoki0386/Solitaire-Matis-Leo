@@ -10,7 +10,7 @@ from pilefile import File
 
 
 class Interface:
-    def __init__(self, fs=False):#Choisi si cest full screen ou pas (plus facile pour test en nn fs)
+    def __init__(self, fs=False): #Choisi si cest full screen ou pas (plus facile pour test en nn fs)
         self.couleurs_cartes = {1:'S',2:'B',3:'D',4:'O'}
         self.vals_cartes = {1:'ACE',11:'J',12:'Q',13:'K'}
         self.images = {}
@@ -238,7 +238,7 @@ class Interface:
         self.verif_win()
     
     def _rafraichir(self):
-        """Redessine après une action."""
+        #redessine la page après un action
         self.dessiner_emplacement()
 
     def _erreur(self, e):
@@ -301,7 +301,6 @@ class Interface:
         self._rafraichir()
 
     def action_fondation_colonne(self):
-        """Fondation → Colonne : demande fondation source et colonne."""
         nfond = simpledialog.askinteger("Fondation → Colonne","Fondation source (1 à 4) :",minvalue=1, maxvalue=4)
         if nfond is None:
             return
@@ -316,7 +315,6 @@ class Interface:
         self._rafraichir()
 
     def action_colonne_colonne(self):
-        """Colonne → Colonne : demande source, destination et nombre de cartes."""
         nc1 = simpledialog.askinteger("Colonne → Colonne","Colonne source (1 à 7) :",minvalue=1, maxvalue=7)
         if nc1 is None:
             return
@@ -339,9 +337,8 @@ class Interface:
         self._rafraichir()
 
     def action_deplacer(self):
-        """Bouton générique : demande le type de déplacement."""
-        # On peut rediriger vers le bon bouton, ou afficher un menu.
-        # Ici, on affiche un message pour guider l'utilisateur.
+        # bouton qui demande le type de déplacement
+        # on affiche un message pour guider l'user
         messagebox.showinfo(
             "Déplacer",
             "Utilise les boutons dédiés :\n"
