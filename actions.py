@@ -1,6 +1,5 @@
 from plateau import Plateau
 
-
 def defaire(self:Plateau):
     # ce fonction fait l'inverse du action le plus récent
         if self.actions.est_vide():

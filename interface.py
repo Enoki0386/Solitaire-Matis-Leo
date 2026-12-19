@@ -1,15 +1,20 @@
 from tkinter import *
-from carte import Carte
-from pilefile import Pile
-from PIL import Image,ImageTk
-from plateau import Plateau
+from tkinter import messagebox
+
+from PIL import Image, ImageTk
+
 from actions import defaire
+from carte import Carte
+from plateau import Plateau
+
 
 class Interface:
     def __init__(self, fs=False):#Choisi si cest full screen ou pas (plus facile pour test en nn fs)
         self.couleurs_cartes = {1:'S',2:'B',3:'D',4:'O'}
         self.vals_cartes = {1:'ACE',11:'J',12:'Q',13:'K'}
         self.images = {}
+        
+        self.plateau = Plateau()
         
         self.root = Tk()
         self.root.title("Solitaire Matis Leo")
@@ -42,6 +47,9 @@ class Interface:
         self.canvas.pack(fill=BOTH, expand=True)
         self.canvas.bind("<Configure>", self.dessiner_emplacement)
         
+        self.l = self.canvas.winfo_width() #prends la taille du canva comme ca c'est bien centrer et ca marche sur un peu tout les ecrant ou ya le canvas
+        self.h = self.canvas.winfo_height() #au dessus ca prends la longueur ici la hauteur
+        
         self.retour = Button(
             self.entete,
             text='Annuler',
@@ -55,6 +63,17 @@ class Interface:
             command=self.nouveau
         )
         self.nouveau_jeu.pack(side=RIGHT,padx=10,pady=5)
+    def verif_win(self):
+        if self.plateau.partie_gagnee():
+            self.canvas.create_text(
+                self.l//2,
+                self.h//2,
+                text='Victoire',
+                fill='White',
+                font=('Arial',48,'bold'),
+                tags='victoire'            
+            )
+            messagebox.showinfo("solitaire","bravo cest gagnee")
         
     def carte_nom(self,carte)-> str: #sert a renvoyer le nom du fichier 
         couleur = self.couleurs_cartes[carte.couleur]
@@ -82,13 +101,10 @@ class Interface:
             self.dessiner_carte(cartes[i],x,y)
         
     def calcul_dimentsions(self):
-        l = self.canvas.winfo_width() #prends la taille du canva comme ca c'est bien centrer et ca marche sur un peu tout les ecrant ou ya le canvas
-        h = self.canvas.winfo_height() #au dessus ca prends la longueur ici la hauteur
-        
-        self.carte_l = min(l//9, h//8)
+        self.carte_l = min(self.l//9, self.h//8)
         self.carte_h = int(self.carte_l * 1.4) #taille officiel pour les carte de poker car cest un rectangle 6.35x8.89cm
         
-        self.espace = (l-7*self.carte_l)//8
+        self.espace = (self.l-7*self.carte_l)//8
         
         self.pading_haut = 30
         self.pading_bas = self.pading_haut + self.carte_h + 30
@@ -97,14 +113,13 @@ class Interface:
     def espace_colonnes(self, num_colonne): # ultra important car sert a bien dispatcher les casses pour que ca forme pas un gros tas il faut 2 fois l'espace + la largeure de la carte et i cest la ranger
         return self.espace + num_colonne *(self.carte_l + self.espace)
                 
-    def dessiner_emplacement(self):
+    def dessiner_emplacement(self,event=None):
         self.calcul_dimentsions()
         for i in [0,1,3,4,5,6]:
             self.dessiner_contour(self.espace_colonnes(i),self.pading_haut)
         for i in range(7):
             self.dessiner_contour(self.espace_colonnes(i),self.pading_bas)
             
-
     def dessiner_contour(self,x,y):
         self.canvas.create_rectangle(
             x, y,
@@ -120,6 +135,7 @@ class Interface:
         self.plateau = Plateau()
         self.images.clear()
         self.dessiner_emplacement()
+        self.canvas.delete("victoire")
 
     def retour_arriere(self):
         if self.plateau is None:

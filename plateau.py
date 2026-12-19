@@ -80,3 +80,6 @@ class Plateau:
         else:
             self.colonnes[ncolonne].placer_carte(tmp)
             raise MouvementInvalideError
+    
+    def partie_gagnee(self) -> bool:
+        return all(fondation.taille() == 13 for fondation in self.fondations)

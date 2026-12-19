@@ -1,5 +1,6 @@
 from interface import Interface
 
+
 def main():
     Interface().lancer()
 
