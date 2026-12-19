@@ -1,7 +1,9 @@
 from tkinter import *
 from carte import Carte
+from pilefile import Pile
 from PIL import Image,ImageTk
-
+from plateau import Plateau
+from actions import defaire
 
 class Interface:
     def __init__(self, fs=False):#Choisi si cest full screen ou pas (plus facile pour test en nn fs)
@@ -112,11 +114,19 @@ class Interface:
             width=3
         )
         
-    def retour_arriere(self):
-        pass
-    
     def nouveau(self):
-        pass
+        if self.plateau is None:
+            return
+        self.plateau = Plateau()
+        self.images.clear()
+        self.dessiner_emplacement()
+
+    def retour_arriere(self):
+        if self.plateau is None:
+            return
+        if not self.plateau.actions.est_vide():
+            defaire(self.plateau)
+            self.dessiner_emplacement()
 
     def lancer(self):
         def demarrage():

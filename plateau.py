@@ -1,7 +1,7 @@
-from erreurs import PileVideError, FileVideError , MouvementInvalideError
-from pilefile import Pile, File
-from carte import Carte , Paquet,Colonne , Visible
-from actions import defaire
+from carte import Carte, Colonne, Paquet, Visible
+from erreurs import FileVideError, MouvementInvalideError, PileVideError
+from pilefile import File, Pile
+
 
 class Plateau:
     
@@ -24,7 +24,7 @@ class Plateau:
         self.actions.empiler((type_action, params))
 
     def annul_action(self):
-        self.defaire()
+        self.defaire(self)
 
     def tirer_du_pioche(self):
         if not self.pioche.est_vide():
