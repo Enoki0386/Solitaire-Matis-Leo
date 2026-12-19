@@ -37,7 +37,6 @@ class Interface:
             y = (sh - h) // 2
 
             self.root.geometry(f"{w}x{h}+{x}+{y}")
-            
     
         self.entete = Frame(self.root, bg='Black',height=40)
         self.entete.pack(side=TOP,fill=X)
@@ -145,9 +144,5 @@ class Interface:
             self.dessiner_emplacement()
 
     def lancer(self):
-        def demarrage():
-            self.dessiner_emplacement()
-            cartes = [Carte(1, 5), Carte(2, 9), Carte(3, 4), Carte(4, 12, True)]
-            self.dessiner_colonnes(cartes, 0)
-        self.root.after(100, demarrage)
+        self.root.after(100, self.dessiner_emplacement)
         self.root.mainloop()
