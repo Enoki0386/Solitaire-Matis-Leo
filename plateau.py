@@ -1,6 +1,7 @@
 from erreurs import PileVideError, FileVideError , MouvementInvalideError
 from pilefile import Pile, File
 from carte import Carte , Paquet,Colonne , Visible
+from actions import defaire
 
 class Plateau:
     
@@ -13,14 +14,17 @@ class Plateau:
         self.distribution_initiale()
 
     def distribution_initiale(self):
-        for c , i in self.colonnes , [j for j in range(1,7)]:
-            for _ in range(i):
+        for c , i in self.colonnes , [j for j in range(1,8)]:
+            for x in range(i):
                 c.ajouter_carte_cachee(self.pioche.tirer())
             c.retourner_carte()
 
     def sauvegarder_action(self, type_action, **params):
         # sauvegarde une action selon son type, avec ses paramètres s'il y en a
         self.actions.empiler((type_action, params))
+
+    def annul_action(self):
+        self.defaire()
 
     def tirer_du_pioche(self):
         if not self.pioche.est_vide():
@@ -68,3 +72,6 @@ class Plateau:
         else:
             #code
             raise MouvementInvalideError
+    
+    def partie_gagnee(self) -> bool:
+        return all(fondation.taille() == 13 for fondation in self.fondations)
