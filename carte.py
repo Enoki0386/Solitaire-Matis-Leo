@@ -64,10 +64,12 @@ class Colonne:
             return True
         return False
 
-    def derniere_visible(self):
+    def derniere_carte(self):
         if self.visible.est_vide():
             return None
-        return self.visible.sommet()
+        carte = self.prendre_carte().defiler()
+        self.visible.enfiler(carte)
+        return carte
     
     def retirer_derniere(self) -> Carte:
         if self.visible.est_vide():
@@ -106,42 +108,40 @@ class Visible:
     def __init__(self):
         self.file = File()
 
-    def tirer(self)-> Carte:
-        return self.file.defiler()
-    
     def est_vide(self)-> bool:
         return self.file.est_vide() 
-    
+
+    def enfiler(self,carte):
+        self.file.enfiler(carte)
+
     def prendre_carte(self) -> Carte:
         # identique à celui du colonne mais pour juste une carte
-        tmp = [self.file.defiler() for _ in range(self.file.taille()-1)] 
+        if self.file.est_vide():
+            raise FileVideError()
+        n = self.file.taille()
+        tmp = [self.file.defiler() for _ in range(n - 1)]
         res = self.file.defiler()
-        for i in range(self.file.taille()-1):
-            self.file.enfiler(tmp.pop(0))
+        for c in tmp:
+            self.file.enfiler(c)
         return res
 
     def placer_sur_pioche(self) -> Carte:
         # ce methode est pour le talon
-        tmp:Carte = self.file.defiler()
+        tmp = self.prendre_carte()    # retire la carte du dessus
         tmp.set_sens(False)
         return tmp
 
     def retourner_carte(self):
         tmp = self.prendre_carte()
-        sens = tmp.get_sens()
-        tmp.set_sens(not(sens))
-        self.placer_carte(tmp)
-        
-    def placer_carte(self,carte):
-        tmp = File() # création d'un variable temporaire
-        while not self.est_vide():
-            tmp.enfiler(self.file.defiler())
-        self.file.enfiler(carte) #on place la carte au tête du talon/fondation, celui qu'on va pouvoir interagir avec
-        while not tmp.est_vide():
-            self.file.enfiler(tmp.defiler()) #on enfile le file après cette carte
-    #Matis
-    def derniere_carte(self):
-        return self.file.sommet()
+        tmp.set_sens(not tmp.get_sens())
+        self.file.enfiler(tmp)  
     
+    def derniere_carte(self):
+        if self.file.est_vide():
+            return None
+        carte = self.prendre_carte()
+        self.file.enfiler(carte)
+        return carte
+
     def taille(self):
         return self.file.taille()
