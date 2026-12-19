@@ -39,7 +39,6 @@ class Interface:
             y = (sh - h) // 2
 
             self.root.geometry(f"{w}x{h}+{x}+{y}")
-            
     
         self.entete = Frame(self.root, bg='Black',height=40)
         self.entete.pack(side=TOP,fill=X)
