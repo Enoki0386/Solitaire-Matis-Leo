@@ -31,13 +31,14 @@ class Interface:
 
             self.root.geometry(f"{w}x{h}+{x}+{y}")
             
-        self.canvas = Canvas(self.root, bg='#004225', highlightthickness=0)
-        self.canvas.pack(fill=BOTH, expand=True)
-        self.canvas.bind("<Configure>", self.dessiner_emplacement)
-        
+    
         self.entete = Frame(self.root, bg='Black',height=40)
         self.entete.pack(side=TOP,fill=X)
         self.entete.pack_propagate(False)
+        
+        self.canvas = Canvas(self.root, bg='#004225', highlightthickness=0)
+        self.canvas.pack(fill=BOTH, expand=True)
+        self.canvas.bind("<Configure>", self.dessiner_emplacement)
         
         self.retour = Button(
             self.entete,

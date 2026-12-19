@@ -15,7 +15,7 @@ class Plateau:
 
     def distribution_initiale(self):
         for c , i in self.colonnes , range(1,8):
-            for x in range(i):
+            for _ in range(i):
                 c.ajouter_carte_cachee(self.pioche.tirer())
             c.retourner_carte()
 
